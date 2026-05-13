@@ -1,0 +1,94 @@
+--1
+DECLARE
+    CURSOR cur_dept_loc IS
+    SELECT department_name, l.location_id, street_address, city
+    FROM departments d, locations l
+    WHERE d.location_id = l.location_id AND l.city = 'Seattle';
+
+    v_dept_loc_record cur_dept_loc%ROWTYPE;
+BEGIN
+    OPEN cur_dept_loc;
+    LOOP
+        FETCH cur_dept_loc INTO v_dept_loc_record;
+        EXIT WHEN cur_dept_loc%NOTFOUND;
+        DBMS_OUTPUT.PUT_LINE('Depatment Name: ' || v_dept_loc_record.department_name);
+        DBMS_OUTPUT.PUT_LINE('Depatment Location ID : ' || v_dept_loc_record.location_id);
+        DBMS_OUTPUT.PUT_LINE('Street Name: ' || v_dept_loc_record.street_address);
+        DBMS_OUTPUT.PUT_LINE('City: ' || v_dept_loc_record.city);
+    END LOOP;
+    CLOSE cur_dept_loc;
+END;
+
+--2
+DECLARE
+    v_input VARCHAR2 := :job_id;
+    v_rerata = max_salary / min_salary;
+    CURSOR cur_job IS
+    SELECT job_title, min_salary, max_salary
+    WHERE job_id = v_input;
+BEGIN
+    FOR v_job_record IN cur_job LOOP
+    DBMS_OUTPUT.PUT_LINE('----Informasi Jobs-----');
+    DBMS_OUTPUT.PUT_LINE('Job Title: '|| v_job_record.job_title);
+    DBMS_OUTPUT.PUT_LINE('Gaji Tertinggi : '|| v_job_record.max_salary);
+    DBMS_OUTPUT.PUT_LINE('Gaji Teredah   : '|| v_job_record.min_salary);
+    DBMS_OUTPUT.PUT_LINE('Gaji Rerata    : '|| v_job_record.rerata);
+    END LOOP;
+END;
+
+--3a
+CREATE TABLE excep_emps AS SELECT * FROM employees;
+
+DECLARE
+v_dept_id excep_emps.department_id%TYPE;
+v_count NUMBER;
+BEGIN
+v_dept_id := 40;
+SELECT COUNT(*) INTO v_count
+FROM excep_emps WHERE department_id = v_dept_id; DBMS_OUTPUT.PUT_LINE('There are' || v_count || 'employees');
+DELETE FROM excep_emps WHERE department_id = v_dept_id;
+DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || 'employees were deleted');
+ROLLBACK;
+END;
+
+/*pertama membuat tabel excep_emps dan isi datanya berdasarkan table employees.
+Kemudian tampilkan ada berapa employees yang department idnya 40, jika ada maka employees itu akan di hapus, 
+namun karena tidak ada employees yang department idnya 40 maka tidak ada employees yang dihapus*/
+
+--3b
+DECLARE
+    v_dept_id excep_emps.department_id%TYPE;
+    v_count NUMBER;
+BEGIN
+    v_dept_id := 40;
+    SELECT COUNT(*) INTO v_count
+    FROM excep_emps WHERE department_id = v_dept_id; DBMS_OUTPUT.PUT_LINE('There are' || v_count || 'employees');
+    DELETE FROM excep_emps WHERE department_id = v_dept_id;
+    DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || 'employees were deleted');
+    ROLLBACK;
+
+    EXCEPTION
+        WHEN COUNT(*) = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('0 baris data');
+        WHEN RAISE THEN
+        DBMS_OUTPUT.PUT_LINE('Tidak ada data yang terhapus');
+END;
+
+--3c
+DECLARE
+    v_dept_id excep_emps.department_id%TYPE;
+    v_count NUMBER;
+BEGIN
+    v_dept_id := 40;
+    SELECT COUNT(*) INTO v_count
+    FROM excep_emps WHERE department_id = v_dept_id; DBMS_OUTPUT.PUT_LINE('There are' || v_count || 'employees');
+    DELETE FROM excep_emps WHERE department_id = v_dept_id;
+    DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || 'employees were deleted');
+    ROLLBACK;
+
+    EXCEPTION
+        WHEN COUNT(*) = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('0 baris data');
+        WHEN RAISE_APPLICATION_ERROR THEN
+        DBMS_OUTPUT.PUT_LINE('Tidak ada data yang terhapus');
+END;

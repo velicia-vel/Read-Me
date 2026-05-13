@@ -1,0 +1,6 @@
+SELECT 
+  job_id, 
+  first_name|| ' ' ||UPPER(last_name) as "Nama Lengkap", 
+  round(salary * (months_between(sysdate,hire_date))) as "Gaji Periode"
+FROM employees
+WHERE job_id=:enter_job_id;

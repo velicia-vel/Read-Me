@@ -1,0 +1,15 @@
+--nomor 1
+SELECT first_name, department_name
+FROM employees NATURAL JOIN departments
+WHERE employee_id < 200 AND salary > 5000;
+
+--nomor 2
+SELECT last_name||' bekerja pada bagian '||job_title AS "Data"
+FROM employees e JOIN jobs j
+ON (e.job_id = j.job_id)
+WHERE last_name LIKE 'D%';
+
+--nomor 3
+SELECT location_id, country_name, region_name
+FROM locations JOIN countries USING (country_id) 
+JOIN regions USING (region_id);

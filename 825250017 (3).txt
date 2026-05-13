@@ -1,0 +1,15 @@
+-- Nomor 1
+SELECT department_id, department_name, manager_id
+FROM departments
+WHERE manager_id NOT IN(200,201,103);
+
+-- Nomor 2
+SELECT first_name||' '||last_name, salary, department_id
+FROM employees
+WHERE (department_id = 90 AND salary = 17000) OR salary < 4000;
+
+-- Nomor 3
+SELECT currency_code, currency_name, comments
+FROM WF_currencies
+WHERE currency_code LIKE '%A__'
+ORDER BY currency_name;

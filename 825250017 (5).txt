@@ -1,0 +1,18 @@
+--nomor 1
+SELECT TO_CHAR(SYSDATE,'FM MONTH DDTHSP,YYYYSP')
+FROM employees;
+
+--nomor 2
+SELECT salary, commission_pct, NVL2(commission_pct, salary + (salary * commission_pct),salary) AS "Total Gaji"
+FROM employees
+WHERE department_id > 80
+ORDER BY commission_pct;
+
+--nomor 3
+SELECT region_id, country_name,
+  CASE region_id
+     WHEN 15 THEN 'Korean'
+     WHEN 29 THEN 'Japan'
+     else 'Other country.'
+  END AS "Country"
+FROM wf_countries;

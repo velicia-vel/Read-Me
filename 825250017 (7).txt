@@ -1,0 +1,43 @@
+--Nomor1
+SELECT first_name AS "Nama Depan", last_name AS "Nama Keluarga", hire_date AS "Tanggal Mulai Bekerja", last_day(hire_date) AS "Tanggal Terakhir Bekerja", salary AS "Gaji Sebelum Pajak", salary * 2/100 AS "Gaji Setelah Pajak"
+FROM employees
+WHERE salary < 10000;
+
+--Nomor2
+SELECT country_name AS "Nama Negara", capitol AS "Ibu kota", location AS "Lokasi"
+FROM wf_countries
+WHERE population BETWEEN 150000000 AND 250000000
+ORDER BY "Nama Negara";
+
+--Nomor3
+SELECT first_name||' '||last_name||' mulai bekerja pada '||hire_date AS "Tahun Masuk Karyawan"
+FROM employees
+WHERE department_id =:enter_dept_id
+ORDER BY hire_date DESC;
+
+--Nomor4
+SELECT country_name AS "Nama Negara", capitol AS "Ibu Kota", area AS "Luas Wilayah"
+FROM wf_countries
+WHERE area BETWEEN 5000000 AND 10000000
+ORDER BY area;
+
+--Nomor5
+SELECT last_name, department_id, TO_CHAR(salary, '$99,999.99') AS "Monthly_Salary", TO_CHAR (salary * 12, '$99,999.99') AS "Annual Salary"
+FROM employees
+WHERE department_id NOT IN (90, 70, 80, 50)
+ORDER BY last_name;
+
+--Nomor6
+SELECT country_name AS "Nama Resmi", country_translated_name AS "Nama Popular", currency_name AS "Mata Uang"
+FROM wf_countries NATURAL JOIN wf_currencies;
+
+--Nomor7
+SELECT country_name AS "Nama Resmi", country_translated_name AS "Nama Popular", currency_name AS "Mata Uang"
+FROM wf_countries NATURAL JOIN wf_currencies
+WHERE currency_name LIKE '%peso';
+
+--Nomor8
+SELECT country_name AS "Nama Resmi", national_holiday_date AS "Hari Libur Nasional"
+FROM wf_countries
+START WITH national_holiday_date = 'Dec'
+CONNECT BY country_name = national_holiday_date;

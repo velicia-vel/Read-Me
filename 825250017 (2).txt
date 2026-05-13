@@ -1,0 +1,14 @@
+select*from employees;
+select*from departments;
+select*from jobs;
+
+SELECT last_name,job_id,salary,salary+500 AS bonus
+FROM employees;     --nomor1
+
+SELECT job_id,job_title,min_salary
+FROM jobs
+WHERE max_salary > 10000;     --nomor2
+
+SELECT department_name,location_id
+FROM departments
+order by department_name ASC;     --nomor3

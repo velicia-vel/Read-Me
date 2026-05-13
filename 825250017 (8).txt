@@ -1,0 +1,36 @@
+--nomor1
+CREATE TABLE mahasiswa
+(NIM NUMBER(9) NOT NULL,
+ first_name VARCHAR2(20),
+ last_name VARCHAR2(30),
+ phone VARCHAR2(12),
+ email VARCHAR2(100) NOT NULL);
+
+INSERT INTO mahasiswa (NIM, first_name, last_name, phone, email)
+VALUES ('825250017', 'Velicia', '', '089514594049', 'velicia.825250017@stu.untar.ac.id');
+
+SELECT NIM, first_name, last_name, phone, email
+FROM mahasiswa;
+
+--nomor2
+CREATE TABLE time
+(exact_time TIMESTAMP);
+
+INSERT INTO time
+VALUES ('15-Nov-2003 05:45:10.987654');
+
+INSERT INTO time
+VALUES (SYSDATE);
+
+INSERT INTO time
+VALUES (SYSTIMESTAMP);
+
+SELECT exact_time
+FROM time;
+
+--nomor3
+CREATE TABLE Nama
+(NAME VARCHAR2(15),
+ SALARY NUMBER(8,2));
+
+DESCRIBE Nama;
